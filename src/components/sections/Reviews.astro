@@ -1,5 +1,5 @@
 ---
-// დამკვეთების შეფასებები — იტვირთება /api/reviews-დან (Cloudflare D1).
+// დამკვეთების შეფასებები - იტვირთება /api/reviews-დან (Cloudflare D1).
 // ჩანს მხოლოდ დადასტურებული შეფასებები. სანამ ერთიც არ არის, სექცია დამალულია.
 // შეფასებები გროვდება დამალული გვერდიდან: /review (საიტზე მასზე ბმული არ არის).
 import SectionHeading from '../SectionHeading.astro';
@@ -16,7 +16,7 @@ import SwipeBar from '../SwipeBar.astro';
       <span class="summary__count muted" data-count></span>
     </p>
 
-    <ul role="list" class="reviews swipe" data-list aria-label="შეფასებები — გადაფურცლეთ გვერდულად"></ul>
+    <ul role="list" class="reviews swipe" data-list aria-label="შეფასებები - გადაფურცლეთ გვერდულად"></ul>
     <SwipeBar />
 
     <template data-tpl>
@@ -47,7 +47,7 @@ import SwipeBar from '../SwipeBar.astro';
   .review__name { font-size: var(--fs-sm); font-weight: 500; }
   .review__meta { font-size: var(--fs-xs); }
 
-  /* ტელეფონზე — გვერდულად სქროლვადი გალერეა (.swipe, global.css) */
+  /* ტელეფონზე - გვერდულად სქროლვადი გალერეა (.swipe, global.css) */
   @media (max-width: 639px) {
     .reviews { background: none; border: 0; }
     .review { border: 1px solid var(--c-line); }
@@ -65,7 +65,7 @@ import SwipeBar from '../SwipeBar.astro';
   const tpl = section?.querySelector<HTMLTemplateElement>('[data-tpl]');
 
   const plural = (n: number) => `${n} შეფასება`;
-  // თვეები ხელითაა — ზოგ ბრაუზერს/მოწყობილობას ქართული თვეების სახელები არ აქვს
+  // თვეები ხელითაა - ზოგ ბრაუზერს/მოწყობილობას ქართული თვეების სახელები არ აქვს
   const MONTHS = ['იანვარი', 'თებერვალი', 'მარტი', 'აპრილი', 'მაისი', 'ივნისი', 'ივლისი', 'აგვისტო', 'სექტემბერი', 'ოქტომბერი', 'ნოემბერი', 'დეკემბერი'];
   const fmtDate = (iso: string) => {
     const [y, m] = iso.split('-').map(Number);
@@ -77,7 +77,7 @@ import SwipeBar from '../SwipeBar.astro';
     let data: Payload;
     try {
       const res = await fetch('/api/reviews', { headers: { accept: 'application/json' } });
-      if (!res.ok) return; // მაგ. ლოკალურ `astro dev`-ში API არ არის — სექცია უბრალოდ დამალული რჩება
+      if (!res.ok) return; // მაგ. ლოკალურ `astro dev`-ში API არ არის - სექცია უბრალოდ დამალული რჩება
       data = await res.json();
     } catch {
       return;
@@ -90,7 +90,7 @@ import SwipeBar from '../SwipeBar.astro';
       const stars = node.querySelector<HTMLElement>('[data-stars]')!;
       stars.textContent = '★'.repeat(rating) + '☆'.repeat(5 - rating);
       stars.setAttribute('aria-label', `შეფასება: ${rating} / 5`);
-      // textContent — მომხმარებლის ტექსტი HTML-ად არასდროს ჩაისმება
+      // textContent - მომხმარებლის ტექსტი HTML-ად არასდროს ჩაისმება
       node.querySelector('[data-text]')!.textContent = `„${r.text}“`;
       node.querySelector('[data-name]')!.textContent = r.name;
       const date = r.date ? fmtDate(r.date) : '';

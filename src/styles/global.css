@@ -23,7 +23,7 @@ body {
 @media (min-width: 1024px) { body { padding-bottom: 0; } }
 
 img, svg, video { display: block; max-width: 100%; height: auto; }
-/* hidden ატრიბუტი ყოველთვის მალავს — კომპონენტის display: grid/flex მას არ უნდა გადაფარავდეს */
+/* hidden ატრიბუტი ყოველთვის მალავს - კომპონენტის display: grid/flex მას არ უნდა გადაფარავდეს */
 [hidden] { display: none !important; }
 input, button, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; background: none; border: 0; padding: 0; }
@@ -35,8 +35,8 @@ p { text-wrap: pretty; }
 .section--inverse :focus-visible { outline-color: var(--c-inverse-ink); }
 
 /* ---------- ინტრო: საიტი ჩაბნელებულია, შემდეგ „ინთება“ ----------
-   html.lights-off  — ჩაბნელებული ტოკენები
-   html.site-lit    — ტოკენები ბრუნდება ღიაზე, გლუვი გადასვლით */
+   html.lights-off  - ჩაბნელებული ტოკენები
+   html.site-lit    - ტოკენები ბრუნდება ღიაზე, გლუვი გადასვლით */
 html.lights-off:not(.site-lit) {
   --c-bg: #0b0a09;
   --c-surface: #141210;
@@ -53,7 +53,7 @@ html.lights-off :is(body, .header, .mobilebar, .mobilebar__item, .stats__item, .
 
 /* ---------- ტელეფონის ჰორიზონტალური გალერეა ----------
    ფოტო-სექციები ტელეფონზე გრძელ სვეტად აღარ იშლება: ბარათები გვერდულად
-   სქროლდება, შემდეგი ბარათი ოდნავ „იჭყიტება“ — ეს მიანიშნებს, რომ გადაფურცვლა შეიძლება. */
+   სქროლდება, შემდეგი ბარათი ოდნავ „იჭყიტება“ - ეს მიანიშნებს, რომ გადაფურცვლა შეიძლება. */
 @media (max-width: 639px) {
   .swipe {
     /* !important: სიის ბაზური reset-ი (padding: 0) და სექციების საკუთარი gap არ უნდა გადაფარავდეს */

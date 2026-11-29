@@ -1,4 +1,4 @@
-// /api/reviews/admin — ყველა შეფასების სია და მოდერაცია პაროლით (ADMIN_KEY).
+// /api/reviews/admin - ყველა შეფასების სია და მოდერაცია პაროლით (ADMIN_KEY).
 // სარეზერვო გზაა, თუ Telegram-ის შეტყობინებები არ არის დაყენებული ან შეტყობინება დაიკარგა.
 import {
   type Ctx,
@@ -52,7 +52,7 @@ async function leadCard(env: Ctx['env'], origin: string, l: LeadRow) {
 const loginForm = (error = '') =>
   page(
     'შესვლა',
-    `<h1>შეფასებები — შესვლა</h1>
+    `<h1>შეფასებები - შესვლა</h1>
      ${error ? `<p style="color:#a3362b">${error}</p>` : ''}
      <form method="post" class="card" style="display:grid">
        <label for="key">პაროლი</label>

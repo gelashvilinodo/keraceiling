@@ -1,7 +1,7 @@
 // /api/reviews/moderate
-//   GET  ?id&sig — შეფასების ნახვა და დადასტურების ღილაკები (Telegram-ის ბმული აქ მოდის).
-//                  GET თავად არაფერს ცვლის — ასე ბმულის წინასწარი ჩატვირთვა (preview) შემთხვევით ვერ გამოაქვეყნებს.
-//   POST id, sig, action — სტატუსის შეცვლა (approve / reject)
+//   GET  ?id&sig - შეფასების ნახვა და დადასტურების ღილაკები (Telegram-ის ბმული აქ მოდის).
+//                  GET თავად არაფერს ცვლის - ასე ბმულის წინასწარი ჩატვირთვა (preview) შემთხვევით ვერ გამოაქვეყნებს.
+//   POST id, sig, action - სტატუსის შეცვლა (approve / reject)
 import {
   type Ctx,
   type ReviewRow,

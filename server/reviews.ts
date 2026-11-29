@@ -43,7 +43,7 @@ export const ROOMS = ['მისაღები', 'საძინებელ�
 export const LIMITS = { name: [2, 60], text: [10, 1000], district: [0, 60] } as const;
 /** ერთი მისამართიდან (IP) საათში მაქსიმუმ ამდენი შეფასება */
 export const MAX_PER_HOUR = 3;
-/** ფორმის გახსნიდან გაგზავნამდე მინიმალური დრო (წმ) — ბოტები უფრო სწრაფად აგზავნიან */
+/** ფორმის გახსნიდან გაგზავნამდე მინიმალური დრო (წმ) - ბოტები უფრო სწრაფად აგზავნიან */
 export const MIN_FILL_SECONDS = 4;
 
 // ---------- პასუხები ----------
@@ -63,7 +63,7 @@ export const page = (title: string, body: string, status = 200) =>
   new Response(
     `<!doctype html><html lang="ka"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow"><title>${esc(title)} — KERA</title>
+<meta name="robots" content="noindex, nofollow"><title>${esc(title)} - KERA</title>
 <style>
   *{box-sizing:border-box;margin:0}
   body{font-family:'Noto Sans Georgian',system-ui,sans-serif;background:#f4f4f2;color:#0e0e0e;line-height:1.6;padding:24px 16px}

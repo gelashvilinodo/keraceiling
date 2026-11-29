@@ -3,9 +3,9 @@ import { site } from '../data/site';
 
 interface Props {
   /**
-   * 'auto'  — ღია ფონზე ღია ვერსია, ინტროს ჩაბნელებისას (html.lights-off) კი მუქი; გადასვლა გლუვია (ჰედერი)
-   * 'light' — მხოლოდ ღია ფონის ვერსია
-   * 'dark'  — მხოლოდ მუქი ფონის ვერსია (ფუტერი, მუქი სექციები)
+   * 'auto'  - ღია ფონზე ღია ვერსია, ინტროს ჩაბნელებისას (html.lights-off) კი მუქი; გადასვლა გლუვია (ჰედერი)
+   * 'light' - მხოლოდ ღია ფონის ვერსია
+   * 'dark'  - მხოლოდ მუქი ფონის ვერსია (ფუტერი, მუქი სექციები)
    */
   variant?: 'auto' | 'light' | 'dark';
 }
@@ -14,7 +14,7 @@ const LIGHT = '/images/kera-logo-premium.svg';
 const DARK = '/images/kera-logo-premium-dark.svg';
 ---
 
-<a class="logo" href="/" aria-label={`${site.name} ${site.nameSuffix} — მთავარი`}>
+<a class="logo" href="/" aria-label={`${site.name} ${site.nameSuffix} - მთავარი`}>
   <span class:list={['logo__mark', `logo__mark--${variant}`]} aria-hidden="true">
     {variant !== 'dark' && (
       <img class="logo__img logo__img--light" src={LIGHT} alt="" width="416" height="246" decoding="async" />

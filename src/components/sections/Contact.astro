@@ -43,7 +43,7 @@ import { site, whatsappLink } from '../../data/site';
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z" fill="none" stroke="currentColor" stroke-width="1.5" /></svg>
         გაგზავნა WhatsApp-ით
       </button>
-      <p class="form__hint muted">გაიხსნება WhatsApp უკვე შედგენილი შეტყობინებით — დარჩება მხოლოდ „გაგზავნა“.</p>
+      <p class="form__hint muted">გაიხსნება WhatsApp უკვე შედგენილი შეტყობინებით - დარჩება მხოლოდ „გაგზავნა“.</p>
       <p class="form__status" role="status" data-form-status></p>
     </form>
   </div>
@@ -76,7 +76,7 @@ import { site, whatsappLink } from '../../data/site';
 </style>
 
 <script>
-  // 1) მოთხოვნა ინახება ბაზაში (keepalive — დასრულდება, თუნდაც გვერდი WhatsApp-ზე გადავიდეს)
+  // 1) მოთხოვნა ინახება ბაზაში (keepalive - დასრულდება, თუნდაც გვერდი WhatsApp-ზე გადავიდეს)
   // 2) იხსნება WhatsApp შედგენილი შეტყობინებით კომპანიის ნომერზე
   const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
   const status = form?.querySelector<HTMLElement>('[data-form-status]');
@@ -129,7 +129,7 @@ import { site, whatsappLink } from '../../data/site';
     if (win) win.opener = null;
     else window.location.href = url; // თუ ბრაუზერმა ახალი ფანჯარა დაბლოკა
 
-    say('მოთხოვნა მიღებულია ✓ WhatsApp-ში დააჭირეთ „გაგზავნას“. თუ ვერ მოახერხეთ — არაუშავს, ამ ნომერზე თავად დაგიკავშირდებით.', 'ok');
+    say('მოთხოვნა მიღებულია ✓ WhatsApp-ში დააჭირეთ „გაგზავნას“. თუ ვერ მოახერხეთ - არაუშავს, ამ ნომერზე თავად დაგიკავშირდებით.', 'ok');
     form.reset();
   });
 </script>

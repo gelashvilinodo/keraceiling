@@ -10,7 +10,7 @@ const cur = prices.currency;
       index="04"
       label="კალკულატორი"
       title="გამოთვალეთ ფასი"
-      lead="შეიყვანეთ ოთახის ზომები და აირჩიეთ დამატებები. ზუსტი ფასი — უფასო კონსულტაციის შემდეგ."
+      lead="შეიყვანეთ ოთახის ზომები და აირჩიეთ დამატებები. ზუსტი ფასი - უფასო კონსულტაციის შემდეგ."
     />
 
     <form class="calc" data-calc novalidate onsubmit="return false">
@@ -33,7 +33,7 @@ const cur = prices.currency;
                   <small class="muted">{x.price} {cur} / {x.unit}</small>
                 </label>
                 <div class="stepper">
-                  <button type="button" data-step="-1" aria-label={`${x.label} — შემცირება`}>−</button>
+                  <button type="button" data-step="-1" aria-label={`${x.label} - შემცირება`}>−</button>
                   <input
                     id={`x-${x.id}`}
                     type="number"
@@ -43,7 +43,7 @@ const cur = prices.currency;
                     value="0"
                     data-extra={x.id}
                   />
-                  <button type="button" data-step="1" aria-label={`${x.label} — გაზრდა`}>+</button>
+                  <button type="button" data-step="1" aria-label={`${x.label} - გაზრდა`}>+</button>
                 </div>
               </div>
             ))}
@@ -60,7 +60,7 @@ const cur = prices.currency;
       <aside class="calc__summary" aria-live="polite">
         <div class="calc__total-wrap">
           <p class="calc__label muted">სავარაუდო ღირებულება</p>
-          <p class="calc__total" data-total>—</p>
+          <p class="calc__total" data-total>-</p>
           <p class="calc__meta muted" data-meta></p>
         </div>
 
@@ -96,14 +96,14 @@ const cur = prices.currency;
           <label class="field room__full">
             <span class="field__label">მასალა</span>
             <select class="select" data-canvas>
-              {prices.canvas.map((c) => <option value={c.id}>{c.label} — {c.pricePerM2} {cur}/მ²</option>)}
+              {prices.canvas.map((c) => <option value={c.id}>{c.label} - {c.pricePerM2} {cur}/მ²</option>)}
             </select>
           </label>
           <label class="field room__full">
             <span class="field__label">პროფილი</span>
             <select class="select" data-profile>
               {prices.profile.map((p) => (
-                <option value={p.id}>{p.label}{p.pricePerM ? ` — +${p.pricePerM} ${cur}/მ` : ''}</option>
+                <option value={p.id}>{p.label}{p.pricePerM ? ` - +${p.pricePerM} ${cur}/მ` : ''}</option>
               ))}
             </select>
           </label>
@@ -187,7 +187,7 @@ const cur = prices.currency;
   .check input { width: 20px; height: 20px; accent-color: var(--c-ink); }
   .check small { display: block; font-size: var(--fs-xs); }
 
-  /* შედეგი — მობაილზე მიმაგრებული ქვემოთ */
+  /* შედეგი - მობაილზე მიმაგრებული ქვემოთ */
   .calc__summary {
     position: sticky;
     bottom: calc(var(--mobilebar-h) + env(safe-area-inset-bottom));
@@ -221,7 +221,7 @@ const cur = prices.currency;
   .calc__wa { gap: var(--sp-2); }
   .calc__wa-short { display: none; }
 
-  /* ტელეფონი / პლანშეტი: კომპაქტური ზოლი — მხოლოდ ფასი და WhatsApp ღილაკი */
+  /* ტელეფონი / პლანშეტი: კომპაქტური ზოლი - მხოლოდ ფასი და WhatsApp ღილაკი */
   @media (max-width: 1023px) {
     .calc__summary {
       grid-template-columns: 1fr auto;

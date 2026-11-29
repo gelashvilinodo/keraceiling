@@ -66,7 +66,6 @@ const spots = [
   <div class="container hero__content">
     <p class="hero__eyebrow">{hero.eyebrow}</p>
     <h1 class="hero__title">{hero.title}</h1>
-    <p class="hero__lead">{hero.lead}</p>
     <div class="hero__ctas">
       <a class="btn hero__btn hero__btn--primary" href="#calculator">გამოთვალე ფასი</a>
       <a class="btn hero__btn hero__btn--ghost" href={whatsappLink('გამარჯობა! მინდა უფასო კონსულტაცია.')} target="_blank" rel="noopener">
@@ -113,7 +112,7 @@ const spots = [
   }
   .hero__img { object-fit: cover; object-position: 50% 50%; }
 
-  /* ხაზები — ჩვეულებრივ მდგომარეობაში უხილავია (ფოტოზე უკვე ანთებულია) */
+  /* ხაზები - ჩვეულებრივ მდგომარეობაში უხილავია (ფოტოზე უკვე ანთებულია) */
   .hero__lights { pointer-events: none; mix-blend-mode: screen; opacity: 0; }
   .hero__lights path {
     fill: none;
@@ -162,8 +161,8 @@ const spots = [
   .hero__btn--ghost:hover { background: #f4f4f2; color: #0e0e0e; }
 
   /* ---------- „ნათურების ანთება“ ----------
-     html.lights-off — ემატება <head>-ში (BaseLayout), JS-ის გარეშე ანიმაცია არ ხდება.
-     .is-on — ემატება, როცა ფოტო ჩაიტვირთა. */
+     html.lights-off - ემატება <head>-ში (BaseLayout), JS-ის გარეშე ანიმაცია არ ხდება.
+     .is-on - ემატება, როცა ფოტო ჩაიტვირთა. */
   :global(html.lights-off) .hero__img { filter: brightness(0.09) saturate(0.6); }
   :global(html.lights-off) .hero__lights { opacity: 1; }
   :global(html.lights-off) .hero__lights path { stroke-dashoffset: 1; }
@@ -188,7 +187,7 @@ const spots = [
     filter: brightness(1) saturate(1);
     transition: filter calc(1.1s * var(--k)) cubic-bezier(0.3, 0, 0.2, 1) calc(1.15s * var(--k));
   }
-  /* 3) SVG ხაზები ქრება — ფოტოს საკუთარი ნათურები რჩება */
+  /* 3) SVG ხაზები ქრება - ფოტოს საკუთარი ნათურები რჩება */
   :global(html.lights-off) .is-on .hero__lights {
     opacity: 0;
     transition: opacity calc(0.9s * var(--k)) ease calc(2s * var(--k));
@@ -234,8 +233,8 @@ const spots = [
 
   const start = () => {
     if (!hero || hero.classList.contains('is-on')) return;
-    // სტილების იძულებითი გადათვლა — ბრაუზერმა ჯერ ჩაბნელებული მდგომარეობა უნდა „დაიმახსოვროს“,
-    // რომ transition-ები ნამდვილად ითამაშოს (rAF-ს აღარ ვიყენებთ — ფონურ ტაბში ჩერდება).
+    // სტილების იძულებითი გადათვლა - ბრაუზერმა ჯერ ჩაბნელებული მდგომარეობა უნდა „დაიმახსოვროს“,
+    // რომ transition-ები ნამდვილად ითამაშოს (rAF-ს აღარ ვიყენებთ - ფონურ ტაბში ჩერდება).
     void hero.getBoundingClientRect();
     hero.classList.add('is-on');
     // ტემპი იგივე ცვლადიდან, რაც CSS-ში (--intro-speed)
@@ -251,7 +250,7 @@ const spots = [
     else document.addEventListener('visibilitychange', () => window.setTimeout(start, 120), { once: true });
   };
 
-  // dev-only: ?intro=hold — ჩაბნელებული მდგომარეობის გაყინვა შესამოწმებლად
+  // dev-only: ?intro=hold - ჩაბნელებული მდგომარეობის გაყინვა შესამოწმებლად
   const hold = import.meta.env.DEV && new URLSearchParams(location.search).get('intro') === 'hold';
 
   if (root.classList.contains('lights-off') && img && !hold) {
@@ -259,7 +258,7 @@ const spots = [
     else {
       img.addEventListener('load', turnOn, { once: true });
       img.addEventListener('error', turnOn, { once: true });
-      window.setTimeout(turnOn, 2500); // სუსტი ინტერნეტი — მაინც ავანთოთ
+      window.setTimeout(turnOn, 2500); // სუსტი ინტერნეტი - მაინც ავანთოთ
     }
   }
 </script>

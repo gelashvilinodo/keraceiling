@@ -85,7 +85,7 @@ export function initCalculator() {
     if (minApplied) total = prices.minOrder;
 
     if (totalArea <= 0) {
-      totalEl.textContent = '—';
+      totalEl.textContent = '-';
       metaEl.textContent = 'შეიყვანეთ ოთახის ზომები';
     } else {
       const lo = roundTo(total * (1 - prices.rangeSpread));

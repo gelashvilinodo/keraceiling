@@ -1,6 +1,6 @@
 ---
 interface Props {
-  /** საწყისი ნომერი HTML-ში. ბრაუზერში ნომრები თავიდან ითვლება — მხოლოდ ხილული სექციები, თანმიმდევრობით */
+  /** საწყისი ნომერი HTML-ში. ბრაუზერში ნომრები თავიდან ითვლება - მხოლოდ ხილული სექციები, თანმიმდევრობით */
   index: string;
   label: string;
   title: string;
@@ -10,7 +10,7 @@ const { index, label, title, lead } = Astro.props;
 ---
 
 <div class="sh">
-  <p class="sh__eyebrow"><span data-section-num>{index}</span> — {label}</p>
+  <p class="sh__eyebrow"><span data-section-num>{index}</span> - {label}</p>
   <h2 class="sh__title">{title}</h2>
   {lead && <p class="sh__lead muted">{lead}</p>}
 </div>
