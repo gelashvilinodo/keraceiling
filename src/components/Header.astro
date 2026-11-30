@@ -206,7 +206,7 @@ const current = site.languages[0];
     width: 22px;
     height: 1.5px;
     background: var(--c-ink);
-    transition: transform var(--dur) var(--ease), top var(--dur) var(--ease);
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), top 320ms cubic-bezier(0.22, 1, 0.36, 1);
   }
   .burger span:first-child { top: 17px; }
   .burger span:last-child { top: 26px; }
@@ -245,6 +245,10 @@ const current = site.languages[0];
   .menu__footer { display: grid; gap: var(--sp-5); }
   .menu__contacts { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-5); font-size: var(--fs-sm); }
 
+  @media (prefers-reduced-motion: reduce) {
+    .burger span { transition: none; }
+  }
+
   @media (min-width: 1200px) {
     .nav { display: block; }
     .burger, .menu { display: none !important; }
@@ -256,13 +260,43 @@ const current = site.languages[0];
   const burger = document.querySelector<HTMLButtonElement>('[data-burger]');
   const menu = document.querySelector<HTMLElement>('[data-menu]');
 
+  let menuAnimation: Animation | null = null;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
   const setOpen = (open: boolean) => {
     if (!burger || !menu || !header) return;
+    if (burger.getAttribute('aria-expanded') === String(open) && !menuAnimation) return;
+
+    // Capture the current frame so rapid toggles smoothly change direction.
+    const from = menu.hidden
+      ? { opacity: '0', transform: 'translateY(-14px)' }
+      : { opacity: getComputedStyle(menu).opacity, transform: getComputedStyle(menu).transform };
+    menuAnimation?.cancel();
+    menuAnimation = null;
     burger.setAttribute('aria-expanded', String(open));
     burger.setAttribute('aria-label', open ? 'მენიუს დახურვა' : 'მენიუ');
-    menu.hidden = !open;
+    menu.inert = !open;
+    if (!open && menu.contains(document.activeElement)) burger.focus({ preventScroll: true });
     header.classList.toggle('is-open', open);
     document.documentElement.style.overflow = open ? 'hidden' : '';
+
+    if (reducedMotion.matches || window.matchMedia('(min-width: 1200px)').matches) {
+      menu.hidden = !open;
+      return;
+    }
+
+    menu.hidden = false;
+    const animation = menu.animate(
+      [from, { opacity: open ? '1' : '0', transform: open ? 'translateY(0)' : 'translateY(-10px)' }],
+      { duration: open ? 360 : 240, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'both' },
+    );
+    menuAnimation = animation;
+    animation.finished.then(() => {
+      if (menuAnimation !== animation) return;
+      menu.hidden = !open;
+      animation.cancel();
+      menuAnimation = null;
+    }).catch(() => { /* A subsequent toggle cancelled this transition. */ });
   };
 
   burger?.addEventListener('click', () => setOpen(burger.getAttribute('aria-expanded') !== 'true'));

@@ -18,9 +18,7 @@ export const site = {
   hours: 'ორშ–შაბ · 10:00–19:00',
   area: 'თბილისი და მიმდებარე რეგიონები',
   socials: [
-    { label: 'Facebook', href: '#' },
-    { label: 'Instagram', href: '#' },
-    { label: 'TikTok', href: '#' },
+    { label: 'Facebook', href: 'https://www.facebook.com/keraceiling.ge/' },
   ],
   languages: [
     { code: 'ka', label: 'ქარ', href: '/' },
