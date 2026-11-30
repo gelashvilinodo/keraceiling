@@ -11,12 +11,16 @@
     "cf:dev": "astro build && wrangler dev --port 8788",
     "db:migrate:local": "wrangler d1 migrations apply keraceiling-reviews --local",
     "db:migrate:remote": "wrangler d1 migrations apply keraceiling-reviews --remote",
-    "deploy": "astro build && wrangler deploy"
+    "deploy": "astro build && wrangler deploy",
+    "test:i18n": "node scripts/check-locales.mjs"
   },
   "dependencies": {
     "astro": "7.4.1"
   },
   "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "parse5": "^8.1.1",
+    "typescript": "^6.0.3",
     "wrangler": "^4.168.0"
   }
 }

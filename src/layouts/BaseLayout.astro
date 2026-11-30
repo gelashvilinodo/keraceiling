@@ -5,6 +5,8 @@ import Footer from '../components/Footer.astro';
 import MobileBar from '../components/MobileBar.astro';
 import Logo from '../components/Logo.astro';
 import { site } from '../data/site';
+import { getLocale, localePath, locales } from '../i18n';
+const locale = getLocale(Astro.url.pathname);
 
 interface Props {
   title?: string;
@@ -25,7 +27,7 @@ const shareImageAlt = 'KERA CEILING - ლოგო ღია ფონზე';
 ---
 
 <!doctype html>
-<html lang="ka">
+<html lang={locale}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -72,7 +74,10 @@ const shareImageAlt = 'KERA CEILING - ლოგო ღია ფონზე';
     <meta name="twitter:image:alt" content={shareImageAlt} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:locale" content="ka_GE" />
+    <meta property="og:locale" content={{ ka: 'ka_GE', en: 'en_GB', ru: 'ru_RU' }[locale]} />
+    {locales.filter((l) => l !== locale).map((l) => <meta property="og:locale:alternate" content={{ ka: 'ka_GE', en: 'en_GB', ru: 'ru_RU' }[l]} />)}
+    {!noindex && locales.map((l) => <link rel="alternate" hreflang={l} href={new URL(localePath(l, Astro.url.pathname), Astro.site)} />)}
+    {!noindex && <link rel="alternate" hreflang="x-default" href={new URL(localePath('ka', Astro.url.pathname), Astro.site)} />}
 
     <!-- შრიფტი: დროებით Noto Sans Georgian. FiraGO-ზე გადასვლისას self-host /public/fonts-ში -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />

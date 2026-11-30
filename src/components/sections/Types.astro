@@ -3,6 +3,8 @@ import SectionHeading from '../SectionHeading.astro';
 import { ceilingTypes } from '../../data/content';
 import prices from '../../data/prices.json';
 import SwipeBar from '../SwipeBar.astro';
+import { getLocale } from '../../i18n';
+const locale = getLocale(Astro.url.pathname);
 ---
 
 <section class="section" id="types">
@@ -31,7 +33,7 @@ import SwipeBar from '../SwipeBar.astro';
           <div class="type__body">
             <h3 class="type__title">{t.title}</h3>
             <p class="type__text muted">{t.text}</p>
-            <p class="type__price">{t.priceFrom} {prices.currency}/მ²-დან</p>
+            <p class="type__price">{t.priceFrom === null ? 'ფასი - შეთანხმებით' : locale === 'ka' ? `${t.priceFrom} ${prices.currency}/მ²-დან` : `${locale === 'en' ? 'From' : 'От'} ${t.priceFrom} ${prices.currency}/${locale === 'en' ? 'm²' : 'м²'}`}</p>
           </div>
         </li>
       ))}
@@ -44,7 +46,7 @@ import SwipeBar from '../SwipeBar.astro';
   .types {
     display: grid;
     gap: 1px;
-    background: var(--c-line);
+    background: var(--c-bg);
     border: 1px solid var(--c-line);
   }
   .type { background: var(--c-bg); display: grid; align-content: start; }
@@ -61,9 +63,7 @@ import SwipeBar from '../SwipeBar.astro';
   }
   @media (min-width: 640px) {
     .types { grid-template-columns: repeat(2, 1fr); }
-    /* 7 ტიპი: პირველი (მატი) ორ სვეტზეა, რომ ბადეში ცარიელი უჯრა არ დარჩეს */
-    .type:first-child { grid-column: span 2; }
-    .type:first-child .type__img { aspect-ratio: 8 / 3; }
+    .type { box-shadow: 0 0 0 1px var(--c-line); }
   }
   @media (min-width: 1024px) { .types { grid-template-columns: repeat(4, 1fr); } }
 </style>

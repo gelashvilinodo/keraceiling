@@ -1,0 +1,9 @@
+---
+import Review from '../review.astro';
+import NotFound from '../404.astro';
+export function getStaticPaths() {
+  return ['en', 'ru'].flatMap((lang) => ['review', '404'].map((page) => ({ params: { lang, page } })));
+}
+const Page = Astro.params.page === 'review' ? Review : NotFound;
+---
+<Page />

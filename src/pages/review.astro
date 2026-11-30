@@ -2,6 +2,9 @@
 // დამალული გვერდი: საიტზე მასზე ბმული არ არის, საძიებო სისტემები არ ინდექსირებენ.
 // დამკვეთი ბმულს (https://<დომენი>/review) სამუშაოს დასრულების შემდეგ უგზავნის მომხმარებელს.
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { getLocale } from '../i18n';
+const locale = getLocale(Astro.url.pathname);
+const starLabel = (n: number) => locale === 'en' ? `${n} ${n === 1 ? 'star' : 'stars'}` : locale === 'ru' ? `${n} ${n === 1 ? 'звезда' : n < 5 ? 'звезды' : 'звёзд'}` : `${n} ვარსკვლავი`;
 
 const rooms = ['მისაღები', 'საძინებელი', 'სამზარეულო', 'აბაზანა', 'საბავშვო', 'დერეფანი', 'ოფისი', 'სხვა'];
 const ratingLabels = ['ძალიან ცუდი', 'ცუდი', 'საშუალო', 'კარგი', 'შესანიშნავი'];
@@ -27,7 +30,7 @@ const ratingLabels = ['ძალიან ცუდი', 'ცუდი', 'სა
               <>
                 <input class="stars__input" type="radio" name="rating" id={`star-${n}`} value={n} required />
                 <label class="stars__star" for={`star-${n}`} title={ratingLabels[n - 1]}>
-                  <span class="visually-hidden">{n} ვარსკვლავი - {ratingLabels[n - 1]}</span>
+                  <span class="visually-hidden">{starLabel(n)} - {ratingLabels[n - 1]}</span>
                   <svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true">
                     <path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z" />
                   </svg>
@@ -137,18 +140,20 @@ const ratingLabels = ['ძალიან ცუდი', 'ცუდი', 'სა
 </style>
 
 <script>
+  import { clientLocale, translate } from '../i18n';
+  const t = (text: string) => translate(text, clientLocale());
   const form = document.querySelector<HTMLFormElement>('[data-review-form]');
   const done = document.querySelector<HTMLElement>('[data-done]');
   const errorBox = document.querySelector<HTMLElement>('[data-error]');
   const submit = document.querySelector<HTMLButtonElement>('[data-submit]');
   const count = document.querySelector<HTMLElement>('[data-count]');
   const starsLabel = document.querySelector<HTMLElement>('[data-stars-label]');
-  const labels = ['ძალიან ცუდი', 'ცუდი', 'საშუალო', 'კარგი', 'შესანიშნავი'];
+  const labels = ['ძალიან ცუდი', 'ცუდი', 'საშუალო', 'კარგი', 'შესანიშნავი'].map(t);
   const openedAt = Date.now();
 
   const showError = (msg: string, field?: string) => {
     if (!errorBox) return;
-    errorBox.textContent = msg;
+    errorBox.textContent = t(msg);
     errorBox.hidden = false;
     const el = field ? form?.querySelector<HTMLElement>(`[name="${field}"]`) : null;
     (el ?? errorBox).focus?.();
@@ -179,7 +184,7 @@ const ratingLabels = ['ძალიან ცუდი', 'ცუდი', 'სა
     if ((data.name ?? '').trim().length < 2) return showError('გთხოვთ, მიუთითოთ სახელი.', 'name');
 
     submit.disabled = true;
-    submit.textContent = 'იგზავნება…';
+    submit.textContent = t('იგზავნება…');
     try {
       const res = await fetch('/api/reviews', {
         method: 'POST',
@@ -202,7 +207,7 @@ const ratingLabels = ['ძალიან ცუდი', 'ცუდი', 'სა
       showError(e.user ? e.message : 'გაგზავნა ვერ მოხერხდა. შეამოწმეთ ინტერნეტი და სცადეთ თავიდან.', e.field);
     } finally {
       submit.disabled = false;
-      submit.textContent = 'შეფასების გაგზავნა';
+      submit.textContent = t('შეფასების გაგზავნა');
     }
   });
 </script>

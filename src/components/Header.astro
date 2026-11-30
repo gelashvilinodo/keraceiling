@@ -2,8 +2,10 @@
 import Logo from './Logo.astro';
 import { site, nav, whatsappLink } from '../data/site';
 
-// არჩეული ენა (ჯერჯერობით საიტი მხოლოდ ქართულია)
-const current = site.languages[0];
+import { getLocale, localePath } from '../i18n';
+const locale = getLocale(Astro.url.pathname);
+const languages = site.languages.map((language) => ({ ...language, href: localePath(language.code as 'ka' | 'en' | 'ru', Astro.url.pathname) }));
+const current = languages.find((l) => l.code === locale)!;
 ---
 
 <header class="header" data-header>
@@ -35,10 +37,11 @@ const current = site.languages[0];
           </svg>
         </button>
         <ul role="list" class="lang__list" id="lang-list" hidden data-lang-list>
-          {site.languages.map((l) => (
+          {languages.map((l) => (
             <li>
               <a
                 href={l.href}
+                data-language-link
                 hreflang={l.code}
                 class:list={['lang__link', { 'is-active': l.code === current.code }]}
                 aria-current={l.code === current.code ? 'true' : undefined}
@@ -256,6 +259,11 @@ const current = site.languages[0];
 </style>
 
 <script>
+  import { clientLocale, translate } from '../i18n';
+  const t = (text: string) => translate(text, clientLocale());
+  document.querySelectorAll<HTMLAnchorElement>('[data-language-link]').forEach((link) => {
+    link.addEventListener('click', () => { link.hash = window.location.hash; });
+  });
   const header = document.querySelector<HTMLElement>('[data-header]');
   const burger = document.querySelector<HTMLButtonElement>('[data-burger]');
   const menu = document.querySelector<HTMLElement>('[data-menu]');
@@ -274,7 +282,7 @@ const current = site.languages[0];
     menuAnimation?.cancel();
     menuAnimation = null;
     burger.setAttribute('aria-expanded', String(open));
-    burger.setAttribute('aria-label', open ? 'მენიუს დახურვა' : 'მენიუ');
+    burger.setAttribute('aria-label', t(open ? 'მენიუს დახურვა' : 'მენიუ'));
     menu.inert = !open;
     if (!open && menu.contains(document.activeElement)) burger.focus({ preventScroll: true });
     header.classList.toggle('is-open', open);

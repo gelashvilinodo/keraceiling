@@ -57,6 +57,9 @@ import SwipeBar from '../SwipeBar.astro';
 </style>
 
 <script>
+  import { clientLocale, intlLocale, translate } from '../../i18n';
+  const locale = clientLocale();
+  const t = (text: string) => translate(text, locale);
   type Review = { name: string; rating: number; text: string; room: string | null; district: string | null; date: string };
   type Payload = { count: number; average: number; reviews: Review[] };
 
@@ -64,12 +67,18 @@ import SwipeBar from '../SwipeBar.astro';
   const list = section?.querySelector<HTMLElement>('[data-list]');
   const tpl = section?.querySelector<HTMLTemplateElement>('[data-tpl]');
 
-  const plural = (n: number) => `${n} შეფასება`;
+  const plural = (n: number) => {
+    if (locale === 'ka') return `${n} შეფასება`;
+    if (locale === 'en') return `${n} ${n === 1 ? 'review' : 'reviews'}`;
+    const form = new Intl.PluralRules('ru').select(n);
+    return `${n} ${form === 'one' ? 'отзыв' : form === 'few' ? 'отзыва' : 'отзывов'}`;
+  };
   // თვეები ხელითაა - ზოგ ბრაუზერს/მოწყობილობას ქართული თვეების სახელები არ აქვს
   const MONTHS = ['იანვარი', 'თებერვალი', 'მარტი', 'აპრილი', 'მაისი', 'ივნისი', 'ივლისი', 'აგვისტო', 'სექტემბერი', 'ოქტომბერი', 'ნოემბერი', 'დეკემბერი'];
   const fmtDate = (iso: string) => {
     const [y, m] = iso.split('-').map(Number);
-    return y && m ? `${MONTHS[m - 1]} ${y}` : '';
+    if (!y || !m) return '';
+    return locale === 'ka' ? `${MONTHS[m - 1]} ${y}` : new Intl.DateTimeFormat(intlLocale(locale), { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(y, m - 1, 1)));
   };
 
   async function load() {
@@ -89,18 +98,18 @@ import SwipeBar from '../SwipeBar.astro';
       const rating = Math.max(1, Math.min(5, Math.round(r.rating)));
       const stars = node.querySelector<HTMLElement>('[data-stars]')!;
       stars.textContent = '★'.repeat(rating) + '☆'.repeat(5 - rating);
-      stars.setAttribute('aria-label', `შეფასება: ${rating} / 5`);
+      stars.setAttribute('aria-label', t(`შეფასება: ${rating} / 5`));
       // textContent - მომხმარებლის ტექსტი HTML-ად არასდროს ჩაისმება
       node.querySelector('[data-text]')!.textContent = `„${r.text}“`;
       node.querySelector('[data-name]')!.textContent = r.name;
       const date = r.date ? fmtDate(r.date) : '';
-      node.querySelector('[data-meta]')!.textContent = [r.room, r.district, date].filter(Boolean).join(' · ');
+      node.querySelector('[data-meta]')!.textContent = [r.room ? t(r.room) : null, r.district, date].filter(Boolean).join(' · ');
       list.appendChild(node);
     }
 
     const summary = section.querySelector<HTMLElement>('[data-summary]');
     if (summary && data.count >= 3) {
-      summary.querySelector('[data-avg]')!.textContent = data.average.toFixed(1).replace('.', ',');
+      summary.querySelector('[data-avg]')!.textContent = new Intl.NumberFormat(intlLocale(locale), { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(data.average);
       summary.querySelector('[data-count]')!.textContent = `· ${plural(data.count)}`;
       summary.hidden = false;
     }

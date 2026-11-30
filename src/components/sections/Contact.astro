@@ -76,6 +76,8 @@ import { site, whatsappLink } from '../../data/site';
 </style>
 
 <script>
+  import { clientLocale, translate } from '../../i18n';
+  const t = (text: string) => translate(text, clientLocale());
   // 1) მოთხოვნა ინახება ბაზაში (keepalive - დასრულდება, თუნდაც გვერდი WhatsApp-ზე გადავიდეს)
   // 2) იხსნება WhatsApp შედგენილი შეტყობინებით კომპანიის ნომერზე
   const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
@@ -84,7 +86,7 @@ import { site, whatsappLink } from '../../data/site';
 
   const say = (text: string, kind: 'ok' | 'error') => {
     if (!status) return;
-    status.textContent = text;
+    status.textContent = t(text);
     status.classList.toggle('is-ok', kind === 'ok');
     status.classList.toggle('is-error', kind === 'error');
   };
@@ -118,10 +120,10 @@ import { site, whatsappLink } from '../../data/site';
 
     // 2) WhatsApp
     const text = [
-      'გამარჯობა! მინდა უფასო კონსულტაცია.',
+      t('გამარჯობა! მინდა უფასო კონსულტაცია.'),
       '',
-      `სახელი: ${name}`,
-      `ტელეფონი: ${phone}`,
+      `${t('სახელი')}: ${name}`,
+      `${t('ტელეფონი')}: ${phone}`,
       ...(message ? ['', message] : []),
     ].join('\n');
     const url = `https://wa.me/${form.dataset.waNumber}?text=${encodeURIComponent(text)}`;
